@@ -71,7 +71,7 @@ Message flatbuffer verification failed
 statement error
 FROM read_arrow('__WORKING_DIRECTORY__/data/corrupt/zero_body.arrows');
 ----
-body has size 0
+exceed body bounds (size 0)
 
 # A body or header longer than the rest of the file is rejected before it is allocated
 statement ok

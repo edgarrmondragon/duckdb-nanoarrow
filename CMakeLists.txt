@@ -6,11 +6,9 @@ set(TARGET_NAME nanoarrow)
 
 set(NANOARROW_IPC ON)
 set(NANOARROW_NAMESPACE "DuckDBExt${TARGET_NAME}")
-# nanoarrow main with IPC body compression (#935) and run-end encoded IPC reading (#996),
-# move to a release tag once one ships them
 fetchcontent_declare(nanoarrow
-                     URL "https://github.com/apache/arrow-nanoarrow/archive/ff94a0e1e21ee295b7fb11dc94fdc04bb281b10b.zip"
-                     URL_HASH SHA256=5ccbe0e4f3a0cd1be1d63c3024e4d5bd767f36eae31c1b28c73ba05a29c010e3
+                     URL "https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.10.0/apache-arrow-nanoarrow-0.10.0.tar.gz"
+                     URL_HASH SHA512=f6a9cfa71958191e61de7ec845bffb75cbee235e03c07b953806dbaf36316e82bf05bb00a8e925f62ede92474d856a8c0cd33d1a2a32f25ad87d8a2d1240a40d
 )
 # nanoarrow compresses and decompresses itself with liblz4 and libzstd, from vcpkg in CI.
 # Builds without vcpkg, such as DuckDB-Wasm, can opt out of the codecs: compressed IPC
